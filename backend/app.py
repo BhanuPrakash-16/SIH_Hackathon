@@ -2,10 +2,11 @@ from flask import Flask
 from config import Config
 from extensions import db, migrate, login_manager
 from routes.auth import auth_bp
-from routes.user import user_bp   # 👈 import new blueprint
+from routes.user import user_bp  
 from models import User
 from routes.sentiment import sentiment_bp
 from flask_cors import CORS
+
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
@@ -17,7 +18,7 @@ def create_app():
 
     # Blueprints
     app.register_blueprint(auth_bp)
-    app.register_blueprint(user_bp)   # 👈 register user routes
+    app.register_blueprint(user_bp)   
     
     CORS(app)
     # Default route

@@ -1,4 +1,3 @@
-# backend/routes/sentiment.py
 from flask import Blueprint, request, jsonify, send_file
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 from wordcloud import WordCloud
@@ -10,7 +9,6 @@ import nltk
 from nltk.corpus import stopwords
 from transformers import pipeline
 
-# Download stopwords once
 nltk.download('stopwords')
 
 sentiment_bp = Blueprint("sentiment", __name__)
